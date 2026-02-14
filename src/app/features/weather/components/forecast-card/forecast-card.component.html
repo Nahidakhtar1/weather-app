@@ -1,0 +1,14 @@
+<div class="card">
+  <h3>{{ forecast.date | date: 'EEE, MMM d' }}</h3>
+
+  <img [src]="forecast.icon" />
+
+  <div class="temp">
+    {{ forecast.temperature }}°C
+  </div>
+
+  <div class="details">
+    <div>{{ forecast.description }}</div>
+    <div>Wind: {{ forecast.windSpeed }} m/s</div>
+  </div>
+</div>

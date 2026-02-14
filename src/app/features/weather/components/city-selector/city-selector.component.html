@@ -1,0 +1,8 @@
+<div class="selector">
+  <select [(ngModel)]="selectedCity" (change)="onChange()">
+    <option [ngValue]="null">Select a city</option>
+    <option *ngFor="let city of cities" [value]="city">
+      {{ city }}
+    </option>
+  </select>
+</div>

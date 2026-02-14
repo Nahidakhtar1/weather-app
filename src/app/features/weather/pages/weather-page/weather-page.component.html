@@ -1,0 +1,29 @@
+<div class="page">
+
+  <div class="header">
+    <h1>Weather Travel Planner</h1>
+    <p>Check before you pack ✈️</p>
+  </div>
+
+  <app-city-selector
+    (citySelected)="citySelected($event)">
+  </app-city-selector>
+
+  <div *ngIf="loading" class="loading">
+    Loading forecast...
+  </div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <app-forecast-list
+    *ngIf="forecasts.length"
+    [forecasts]="forecasts">
+  </app-forecast-list>
+
+  <div *ngIf="!forecasts.length && !loading" class="empty-state">
+    Select a city to view the 5-day forecast
+  </div>
+
+</div>
